@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adri Garaje · Estudio creativo</title>
+<meta name="description" content="Rotulación, corte láser, corpóreos, diseño, webs y marketing para empresas y negocios. Soluciono problemas de comunicación visual, marketing y ventas.">
+<link rel="icon" href="img/p01_02.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: directo, de taller, seguro de sí mismo; habla de soluciones, no de adornos.
+   IDEA: la persiana de un garaje que se abre y deja ver el taller lleno de trabajos.
+   PICTURE: mosaico grande de trabajos reales (neón, corpóreos, salas) bajo una persiana a rayas.
+   COLOUR and TYPE: papel cálido + grafito + marrón del logo; acento azul vinilo. Archivo ancho/estrecho.
+   LAYOUT: cabecera a dos alturas con mosaico; servicios en 4 columnas; galerías filtrables; contacto en banda oscura. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f0ea,#151413);--ink:light-dark(#1b1917,#efebe4);--soft:light-dark(#5d554e,#b3aba1);
+--panel:light-dark(#ffffff,#1f1d1b);--line:light-dark(#ddd6cc,#34302c);--brown:light-dark(#6f5a4c,#b99c87);
+--accent:light-dark(#2140d6,#7d93ff);--dark:#1b1917;--paper:#f3f0ea}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-stretch:78%;font-weight:850;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,50px)}
+h3{font-size:21px;font-stretch:90%;font-weight:750}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,100px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn svg{width:20px;height:20px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* Navegación */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:850;font-stretch:80%;font-size:22px;margin-right:auto}
+.logo img{width:38px;height:38px}
+.logo small{display:block;font-size:12px;font-weight:500;font-stretch:100%;color:var(--soft);line-height:1}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav .links a:hover{background:var(--line)}
+@media(max-width:720px){nav .links{display:none}}
+
+/* Cabecera */
+.hero{padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,66px);font-stretch:72%}
+.hero h1 em{font-style:normal;color:var(--brown)}
+.hero .sub{font-size:19px;color:var(--soft);margin:22px 0 30px;max-width:34ch}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.door{position:relative;border-radius:18px;overflow:hidden;background:var(--dark);aspect-ratio:6/5}
+.mosaic{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:6px;padding:6px}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.mosaic .a{grid-row:span 2}.mosaic .b{grid-column:span 2}
+.shutter{position:absolute;inset:0;background:repeating-linear-gradient(#3b3632 0 10px,#2b2724 10px 12px,#4a443f 12px 22px);transform-origin:top;animation:up 1.6s cubic-bezier(.7,0,.2,1) .3s forwards;box-shadow:0 8px 20px #0007}
+.shutter::after{content:"";position:absolute;left:50%;bottom:14px;width:70px;height:8px;margin-left:-35px;border-radius:4px;background:#8b8079}
+@keyframes up{to{transform:translateY(-100%)}}
+@media(prefers-reduced-motion:reduce){.shutter{display:none}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.door{aspect-ratio:1}}
+
+/* Sobre mí */
+.about{background:var(--panel);border-block:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,72px)}
+.about p{font-size:clamp(18px,1.9vw,22px);line-height:1.5}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
+.facts b{display:block;font-size:36px;font-stretch:75%;font-weight:850;color:var(--brown);line-height:1}
+.facts span{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+
+/* Servicios */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.head p{color:var(--soft);max-width:46ch}
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.svc{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.svc img{aspect-ratio:4/3;width:100%;object-fit:cover}
+.svc div{padding:20px 20px 24px;display:grid;gap:10px}
+.svc p{color:var(--soft);font-size:15px}
+@media(max-width:980px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.services{grid-template-columns:1fr}}
+
+/* Galerías */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chips button{font:inherit;font-weight:650;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{columns:4 230px;column-gap:12px}
+.grid button{all:unset;display:block;width:100%;margin-bottom:12px;break-inside:avoid;border-radius:12px;overflow:hidden;cursor:pointer;position:relative;background:var(--line)}
+.grid button:focus-visible{outline:3px solid var(--accent)}
+.grid img{width:100%;height:auto;transition:transform .4s}
+.grid button:hover img{transform:scale(1.04)}
+.grid span{position:absolute;left:8px;bottom:8px;right:8px;background:#000a;color:#fff;font-size:13px;padding:4px 10px;border-radius:6px;opacity:0;transition:opacity .25s}
+.grid button:hover span,.grid button:focus-visible span{opacity:1}
+.concepts{background:var(--panel);border-block:1px solid var(--line)}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+
+/* Contacto */
+.contact{background:var(--dark);color:var(--paper)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.contact h2{font-size:clamp(36px,5vw,58px)}
+.contact p{color:#c9c1b7;margin-top:16px;font-size:18px}
+.ways{display:grid;gap:12px}
+.ways a{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:14px;background:#26231f;text-decoration:none;border:1px solid #3a3530}
+.ways a:hover{border-color:#7d93ff}
+.ways svg{width:26px;height:26px;flex:none;color:#7d93ff}
+.ways b{display:block}.ways small{color:#b3aba1;font-size:15px;overflow-wrap:anywhere}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+footer{background:var(--dark);color:#8f877e;font-size:14px;padding:22px max(5vw,16px);border-top:1px solid #34302c}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Visor */
+.lb{position:fixed;inset:0;z-index:50;background:#0d0c0bf2;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.lb.on{display:flex}
+.lb img{max-height:80vh;max-width:min(1100px,100%);object-fit:contain;border-radius:8px}
+.lb p{color:#efebe4;margin-top:14px;text-align:center}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-size:26px;cursor:pointer}
+.lb .x{top:14px;right:14px}.lb .pv{left:14px;top:50%}.lb .nx{right:14px;top:50%}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px #0004}
+.wa-float svg{width:30px;height:30px;color:#fff}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 2.5h10A4.5 4.5 0 0 1 21.5 7v10a4.5 4.5 0 0 1-4.5 4.5H7A4.5 4.5 0 0 1 2.5 17V7A4.5 4.5 0 0 1 7 2.5Z"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5.5h18v13H3z"/><path fill="none" stroke="currentColor" stroke-width="2" d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#inicio"><img src="img/p01_02.png" alt=""><span>Adri Garaje<small>Estudio creativo</small></span></a>
+    <div class="links"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#conceptos">Conceptos</a><a href="#contacto">Contacto</a></div>
+    <a class="btn fill" href="https://wa.me/34677623115" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Hablemos</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Soluciono problemas de <em>comunicación visual, marketing y ventas</em> a empresas y negocios.</h1>
+      <p class="sub">Más de 7 años en artes gráficas. De la idea al resultado final.</p>
+      <div class="ctas">
+        <a class="btn fill" href="#trabajos">Ver trabajos</a>
+        <a class="btn" href="https://wa.me/34677623115?text=Hola%20Adri%2C%20te%20escribo%20desde%20tu%20web" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Hablemos por WhatsApp</a>
+      </div>
+    </div>
+    <div class="door" role="img" aria-label="Mosaico de trabajos: neón, mural, corpóreo, sala decorada, hotel y luminoso">
+      <div class="mosaic">
+        <img class="a" src="img/p02_03.jpg" alt="">
+        <img class="b" src="img/p08_01.jpg" alt="">
+        <img src="img/p07_06.jpg" alt="">
+        <img src="img/p08_05.jpg" alt="">
+        <img class="b" src="img/p03_02.jpg" alt="">
+        <img src="img/p10_05.jpg" alt="">
+      </div>
+      <div class="shutter"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band about" id="sobre-mi">
+  <div class="wrap">
+    <h2>Sobre mí</h2>
+    <div>
+      <p>Ayudo a empresas y negocios a vender más con una imagen que funciona. Desde 2018 trabajo en artes gráficas: rotulación, corpóreos, luminosos y gran formato, para hoteles, comercios y marcas deportivas. Lo combino con diseño gráfico, webs, redes sociales y formación en ventas y marketing. Tú me cuentas el problema y yo lo resuelvo, de la idea al resultado final.</p>
+      <div class="facts">
+        <div><b>2018</b><span>en artes gráficas</span></div>
+        <div><b>4</b><span>áreas de servicio</span></div>
+        <div><b>1</b><span>persona de contacto, de principio a fin</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="servicios">
+  <div class="wrap">
+    <div class="head"><h2>Qué puedo hacer por tu negocio</h2><p>Desde un rótulo hasta la estrategia para vender más. Todo con la misma mirada.</p></div>
+    <div class="services">
+      <article class="svc"><img src="img/p04_02.jpg" alt="Cartel de parking rotulado" loading="lazy"><div><h3>Rotulación y gran formato</h3><p>Rótulos, vinilos, decoración de espacios, señalética, photocalls, roll-ups y vehículos. Para que tu negocio se vea, y se vea bien.</p></div></article>
+      <article class="svc"><img src="img/p07_08.jpg" alt="Llaveros cortados con láser" loading="lazy"><div><h3>Corte láser y corpóreos</h3><p>Letras corpóreas, luminosos, piezas en madera y metacrilato, regalos personalizados y elementos decorativos a medida.</p></div></article>
+      <article class="svc"><img src="img/p13_07.jpg" alt="Diseño para redes sociales" loading="lazy"><div><h3>Diseño, redes sociales y web</h3><p>Identidad de marca, contenido para redes y páginas web pensadas para el móvil. Una imagen coherente en todos los canales.</p></div></article>
+      <article class="svc"><img src="img/p11_01.jpg" alt="Roll-up en punto de venta" loading="lazy"><div><h3>Estrategia de marketing y ventas</h3><p>Ideas para captar clientes, campañas y mejoras en la forma de vender. No solo diseño: soluciones que se notan en la caja.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="trabajos" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Trabajos realizados</h2><p>Proyectos reales para hostelería, hoteles, comercios y marcas deportivas. Toca una imagen para verla en grande.</p></div>
+    <div class="chips" id="chipsW"></div>
+    <div class="grid" id="gridW"></div>
+  </div>
+</section>
+
+<section class="band concepts" id="conceptos">
+  <div class="wrap">
+    <div class="head"><h2>Conceptos</h2><p>Propuestas de diseño e identidad de marca, e ilustraciones propias. No son encargos: son ideas para enseñar cómo pienso una marca.</p></div>
+    <div class="chips" id="chipsC"></div>
+    <div class="grid" id="gridC"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2>¿Tienes un problema de imagen, marketing o ventas?</h2>
+      <p>Cuéntamelo. Te respondo en persona y te digo cómo lo resolvería.</p>
+    </div>
+    <div class="ways">
+      <a href="https://wa.me/34677623115?text=Hola%20Adri%2C%20te%20escribo%20desde%20tu%20web" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span><b>WhatsApp</b><small>677 623 115</small></span></a>
+      <a href="tel:+34677623115"><svg><use href="#i-tel"/></svg><span><b>Teléfono</b><small>677 623 115</small></span></a>
+      <a href="https://www.instagram.com/adriansie7e/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><span><b>Instagram</b><small>@adriansie7e</small></span></a>
+      <a href="mailto:elgaraje.estudiocreativo@gmail.com"><svg><use href="#i-mail"/></svg><span><b>Correo</b><small>elgaraje.estudiocreativo@gmail.com</small></span></a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Adri Garaje · Estudio creativo</span><span>Galicia</span></div></footer>
+
+<a class="wa-float" href="https://wa.me/34677623115" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visor de imágenes">
+  <button class="x" aria-label="Cerrar">×</button>
+  <button class="pv" aria-label="Anterior">‹</button>
+  <img alt="">
+  <p></p>
+  <button class="nx" aria-label="Siguiente">›</button>
+</div>
+
+<script>
+{
+const W=[
+ ['p02_03','Lola & Lía','Neón a medida'],['p02_01','Lola & Lía','Mural decorativo'],['p02_02','Lola & Lía','Figura navideña'],
+ ['p03_01','Lola & Lía','Rótulo de fachada'],['p03_02','Lola & Lía','Decoración de sala'],['p04_01','Lola & Lía','Diseño de cartel de parking'],
+ ['p04_02','Lola & Lía','Cartel de parking instalado'],['p04_03','Lola & Lía','Cartel en producción'],['p05_01','Lola & Lía','Posavasos con QR grabado'],
+ ['p05_03','Lola & Lía','Carta digital'],['p05_04','Lola & Lía','Menú del día digital'],['p06_09','Lola & Lía','Camisetas de equipo'],
+ ['p06_08','Lola & Lía','Camisetas de equipo'],['p06_05','Lola & Lía','Camisetas de equipo'],['p06_02','Lola & Lía','Camisetas de equipo'],
+ ['p10_05','Hoteles','Decoración de habitación'],['p10_06','Hoteles','Vinilo decorativo en recepción'],['p10_09','Hoteles','Rotulación de fachada'],
+ ['p10_04','Hoteles','Señalética de plantas'],['p10_08','Hoteles','Vinilo en techos'],['p10_07','Hoteles','Instalación de vinilo'],
+ ['p07_01','Láser y corpóreos','Letras corpóreas'],['p07_06','Láser y corpóreos','Luminoso de bar'],['p07_09','Láser y corpóreos','Logo en madera'],
+ ['p07_08','Láser y corpóreos','Llaveros a medida'],['p07_04','Láser y corpóreos','Adornos navideños'],['p07_07','Láser y corpóreos','Placa de oficina'],
+ ['p07_02','Láser y corpóreos','Medallas personalizadas'],['p07_03','Láser y corpóreos','Vinilo para moto'],
+ ['p08_01','Gran formato','Corpóreo corporativo'],['p08_05','Gran formato','Árbol para centro comercial'],['p08_04','Gran formato','Photocall'],
+ ['p08_02','Gran formato','Caja de luz'],['p08_03','Gran formato','Figuras decorativas'],
+ ['p11_01','Deporte','Roll-up en tienda'],['p11_03','Deporte','Roll-up de producto'],['p11_02','Deporte','Campaña "Elige un país"'],['p11_04','Deporte','Diseño de roll-up'],
+ ['p13_07','Deporte','Post para redes'],['p13_05','Deporte','Post para redes'],['p13_08','Deporte','Post para redes'],['p13_09','Deporte','Post para redes'],
+ ['p13_03','Deporte','Post para redes'],['p13_04','Deporte','Post para redes'],['p13_06','Deporte','Post para redes'],['p13_01','Deporte','Post para redes'],['p13_02','Deporte','Post para redes'],
+ ['p17_04','Deporte','Camiseta técnica de trail'],['p17_05','Deporte','Camiseta técnica de trail'],['p17_01','Deporte','Camiseta técnica'],['p17_03','Deporte','Camiseta técnica'],['p07_05','Deporte','Sudadera personalizada'],
+ ['p09_01','Webs','Web de un centro de relajación (Geoda)']
+];
+const C=[
+ ['p14_03','Frutas Sol','Fachada de tienda'],['p14_04','Frutas Sol','Bolsa reutilizable'],['p14_05','Frutas Sol','Aplicación en producto'],
+ ['p14_01','Frutas Sol','Patrón de marca'],['p14_06','Frutas Sol','Delantal'],['p14_08','Frutas Sol','Gorra'],['p14_09','Frutas Sol','Camión'],['p14_02','Frutas Sol','Papelería'],
+ ['p15_01','Orbe Conservas','Logotipo'],['p15_02','Orbe Conservas','Versión sello'],
+ ['p16_03','Molino de Zafra','Botella y estuche'],['p16_04','Molino de Zafra','Cartel en punto de venta'],['p16_02','Molino de Zafra','Variantes de logo'],
+ ['p18_01','Lunexa','Identidad para domótica'],
+ ['p19_03','Ilustración','Volume Max'],['p19_04','Ilustración','Sound Revolt'],['p19_06','Ilustración','Neon Riot'],['p19_05','Ilustración','Rhythm Destruction'],
+ ['p19_01','Ilustración','Ilustración'],['p19_02','Ilustración','Ilustración'],['p19_07','Ilustración','Retrato'],['p19_08','Ilustración','Ilustración']
+];
+const ext=n=>['p17_02','p17_03','p16_02'].includes(n)?'png':'jpg';
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),lbTxt=lb.querySelector('p');
+let cur=[],idx=0;
+function show(i){idx=(i+cur.length)%cur.length;const [n,c,t]=cur[idx];lbImg.src=`img/${n}.${ext(n)}`;lbImg.alt=t;lbTxt.textContent=`${c} · ${t}`}
+function open(list,i){cur=list;show(i);lb.classList.add('on');lb.querySelector('.x').focus()}
+function close(){lb.classList.remove('on')}
+lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=()=>show(idx-1);lb.querySelector('.nx').onclick=()=>show(idx+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+function gallery(data,chipsId,gridId){
+  const chips=document.getElementById(chipsId),grid=document.getElementById(gridId);
+  const cats=['Todo',...new Set(data.map(d=>d[1]))];let sel='Todo';
+  function render(){
+    const list=sel==='Todo'?data:data.filter(d=>d[1]===sel);
+    chips.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===sel}">${esc(c)}</button>`).join('');
+    grid.innerHTML=list.map(([n,c,t],i)=>`<button type="button" data-i="${i}" aria-label="${esc(c+': '+t)}"><img src="img/${n}.${ext(n)}" alt="${esc(t)}" loading="lazy"><span>${esc(t)}</span></button>`).join('');
+    grid.onclick=e=>{const b=e.target.closest('button');if(b)open(list,+b.dataset.i)};
+  }
+  chips.onclick=e=>{const b=e.target.closest('button');if(b){sel=b.textContent;render()}};
+  render();
+}
+gallery(W,'chipsW','gridW');
+gallery(C,'chipsC','gridC');
+}
+</script>
+</body>
+</html>
