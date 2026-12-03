@@ -215,7 +215,7 @@ document.querySelectorAll('.card').forEach((c,k)=>{c.style.transitionDelay=(k%4)
 
 /* Índice activo */
 const secs=[...document.querySelectorAll('.grp')],links=[...idx.querySelectorAll('a')];
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{const on=a.dataset.g===e.target.dataset.g;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})})}}),{rootMargin:'-45% 0px -50% 0px'});
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{const on=a.dataset.g===e.target.dataset.g;if(a.classList.contains('on')===on)return;a.classList.toggle('on',on);if(on){const box=idx;box.scrollTo({left:box.scrollLeft+(a.getBoundingClientRect().left-box.getBoundingClientRect().left)-(box.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}})}}),{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s=>spy.observe(s));
 
 /* Buscador */
