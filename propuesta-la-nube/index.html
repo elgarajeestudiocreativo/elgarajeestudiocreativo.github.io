@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta de inicio · La Nube Redondela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* ===== Todo va dentro de .ln para poder pegarlo después en un widget HTML de Elementor ===== */
+.ln{--navy:#121C4D;--lila:#7B6BB8;--lila-s:#EEEAF8;--crema:#FBF7F2;--rosa:#F4E3DC;--txt:#3B3F55;--gris:#6B6F82;--blanco:#fff;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--txt);background:var(--crema);line-height:1.6;-webkit-font-smoothing:antialiased}
+.ln *{box-sizing:border-box;margin:0;padding:0}
+.ln img{display:block;max-width:100%}
+.ln a{color:inherit;text-decoration:none}
+.ln .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.ln h1,.ln h2,.ln h3{font-family:'Fraunces',Georgia,serif;color:var(--navy);font-weight:600;line-height:1.15}
+.ln .hand{font-family:'Caveat',cursive;color:var(--lila);font-size:1.6rem;line-height:1}
+.ln .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:600;font-size:.98rem;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0}
+.ln .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(18,28,77,.18)}
+.ln .btn-navy{background:var(--navy);color:#fff}
+.ln .btn-wa{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.ln .btn-wa svg{width:20px;height:20px}
+.ln .sec{padding:90px 0}
+.ln .sec-head{text-align:center;max-width:620px;margin:0 auto 46px}
+.ln .sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:6px 0 12px}
+.ln .sec-head p{color:var(--gris)}
+
+/* Aviso de propuesta */
+.ln .proposal{background:#FFF4C9;color:#5A4A00;font-size:.82rem;text-align:center;padding:8px 14px}
+.ln .proposal b{font-weight:700}
+
+/* Barra superior */
+.ln .topbar{background:var(--navy);color:#fff;font-size:.85rem}
+.ln .topbar .wrap{display:flex;justify-content:center;gap:34px;padding:9px 22px;flex-wrap:wrap}
+.ln .topbar span{opacity:.92}
+
+/* Cabecera */
+.ln header{background:var(--crema);position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(18,28,77,.07)}
+.ln header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.ln header .logo img{height:58px;width:auto}
+.ln nav{display:flex;gap:30px;font-weight:500;font-size:.95rem}
+.ln nav a{position:relative;padding:4px 0}
+.ln nav a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--lila);transition:width .25s}
+.ln nav a:hover::after{width:100%}
+.ln nav a.hot{color:#B4472F}
+.ln .h-actions{display:flex;align-items:center;gap:18px}
+.ln .h-actions svg{width:22px;height:22px;stroke:var(--navy)}
+.ln .h-actions .btn{padding:10px 18px;font-size:.88rem}
+
+/* Hero */
+.ln .hero{position:relative;overflow:hidden;padding:70px 0 90px}
+.ln .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.ln .hero h1{font-size:clamp(2.5rem,5.2vw,4.1rem);margin:12px 0 22px}
+.ln .hero h1 em{font-style:italic;color:var(--lila)}
+.ln .hero p.lead{font-size:1.14rem;max-width:500px;margin-bottom:32px}
+.ln .hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.ln .rating{display:flex;align-items:center;gap:12px;margin-top:34px;font-size:.92rem;color:var(--gris)}
+.ln .stars{color:#F5B301;letter-spacing:2px;font-size:1.1rem}
+.ln .rating b{color:var(--navy)}
+.ln .hero-img{position:relative;height:560px}
+.ln .hero-img .main{position:absolute;right:0;top:0;width:78%;height:100%;object-fit:cover;border-radius:220px 220px 26px 26px;box-shadow:0 30px 60px rgba(18,28,77,.15)}
+.ln .hero-img .olga{position:absolute;left:0;bottom:36px;width:46%;aspect-ratio:3/4;border-radius:22px;background:var(--lila-s);border:3px dashed var(--lila);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;box-shadow:0 20px 40px rgba(18,28,77,.12)}
+.ln .hero-img .olga .hand{font-size:1.7rem}
+.ln .hero-img .olga small{font-size:.78rem;color:var(--gris);margin-top:8px}
+.ln .cloud{position:absolute;z-index:0;opacity:.9}
+.ln .hero .wrap>*{position:relative;z-index:1}
+
+/* Ventajas */
+.ln .perks{background:#fff;border-top:1px solid rgba(18,28,77,.06);border-bottom:1px solid rgba(18,28,77,.06)}
+.ln .perks .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:30px 22px}
+.ln .perk{display:flex;align-items:center;gap:14px}
+.ln .perk .ic{width:46px;height:46px;border-radius:50%;background:var(--lila-s);display:grid;place-items:center;flex-shrink:0}
+.ln .perk .ic svg{width:22px;height:22px;stroke:var(--navy)}
+.ln .perk b{display:block;color:var(--navy);font-size:.95rem}
+.ln .perk span{font-size:.84rem;color:var(--gris)}
+
+/* Novedades */
+.ln .grid-p{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.ln .prod{background:#fff;border-radius:22px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.ln .prod:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(18,28,77,.12)}
+.ln .prod .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#f3f1ee}
+.ln .prod .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ln .prod:hover .ph img{transform:scale(1.05)}
+.ln .tag{position:absolute;top:14px;left:14px;background:#fff;color:var(--navy);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.ln .prod .info{padding:18px 20px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ln .prod h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:600}
+.ln .prod .price{font-weight:700;color:var(--navy);white-space:nowrap}
+.ln .prod .ask{display:block;margin:0 20px 20px;text-align:center;font-size:.86rem;font-weight:600;color:var(--lila);padding:10px;border-radius:999px;background:var(--lila-s)}
+.ln .center{text-align:center;margin-top:44px}
+
+/* Olga */
+.ln .olga-sec{background:var(--navy);color:#E6E8F2;position:relative;overflow:hidden}
+.ln .olga-sec .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+.ln .olga-sec h2{color:#fff;font-size:clamp(2rem,4vw,3rem);margin:10px 0 20px}
+.ln .olga-sec .hand{color:#C9BEF0}
+.ln .olga-photo{aspect-ratio:4/5;border-radius:26px;border:3px dashed #8F84C8;background:rgba(255,255,255,.05);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
+.ln .olga-photo .hand{font-size:2rem}
+.ln .olga-photo small{opacity:.7;margin-top:10px;max-width:260px}
+.ln .steps{display:grid;gap:18px;margin:28px 0 34px}
+.ln .step{display:flex;gap:16px;align-items:flex-start}
+.ln .step i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#C9BEF0;color:var(--navy);font-weight:700;display:grid;place-items:center;flex-shrink:0}
+.ln .step b{color:#fff}
+.ln .olga-sec .btn-navy{background:#fff;color:var(--navy)}
+
+/* Categorías */
+.ln .grid-c{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:20px}
+.ln .cat{position:relative;border-radius:22px;overflow:hidden}
+.ln .cat.big{grid-row:span 2}
+.ln .cat img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ln .cat:hover img{transform:scale(1.06)}
+.ln .cat::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(18,28,77,.6),rgba(18,28,77,0) 55%)}
+.ln .cat span{position:absolute;left:20px;bottom:18px;z-index:1;color:#fff;font-family:'Fraunces',serif;font-size:1.45rem}
+.ln .cat span small{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;opacity:.85}
+
+/* Reseñas */
+.ln .reviews{background:var(--rosa)}
+.ln .g-badge{display:inline-flex;align-items:center;gap:12px;background:#fff;padding:10px 20px;border-radius:999px;margin-top:6px;font-size:.92rem}
+.ln .grid-r{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.ln .rev{background:#fff;border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:14px}
+.ln .rev p{font-size:.95rem}
+.ln .rev .who{margin-top:auto;font-size:.85rem;color:var(--gris)}
+.ln .rev .who b{color:var(--navy);display:block}
+
+/* Marcas */
+.ln .brands{padding:56px 0;background:#fff}
+.ln .brands .wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 44px}
+.ln .brands p{width:100%;text-align:center;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-bottom:8px}
+.ln .brands span{font-family:'Fraunces',serif;font-size:1.25rem;color:var(--navy);opacity:.75}
+
+/* Cheque regalo */
+.ln .gift .box{background:var(--lila-s);border-radius:30px;padding:56px 60px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.ln .gift h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin:8px 0 14px}
+.ln .gift .card{background:var(--navy);color:#fff;border-radius:20px;padding:30px;transform:rotate(-4deg);box-shadow:0 26px 50px rgba(18,28,77,.25);position:relative}
+.ln .gift .card .hand{color:#C9BEF0;font-size:2.2rem}
+.ln .gift .card b{font-family:'Fraunces',serif;font-size:2.6rem;display:block;margin-top:14px}
+
+/* Visítanos */
+.ln .visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.ln .visit h2{font-size:clamp(1.9rem,3.6vw,2.6rem);margin:8px 0 18px}
+.ln .hours{background:#fff;border-radius:22px;padding:30px}
+.ln .hours div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #eee;font-size:.95rem}
+.ln .hours div:last-child{border:0}
+.ln .hours b{color:var(--navy)}
+
+/* Pie */
+.ln footer{background:var(--navy);color:#B9BDD3;padding:46px 0;font-size:.88rem}
+.ln footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.ln footer a{color:#fff}
+
+/* WhatsApp flotante */
+.ln .wa-float{position:fixed;right:22px;bottom:22px;z-index:50;background:#25D366;color:#fff;border-radius:999px;padding:14px 20px;display:flex;align-items:center;gap:10px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.ln .wa-float svg{width:24px;height:24px}
+
+/* Animación de entrada */
+.ln .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.ln .reveal.in{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:980px){
+  .ln nav{display:none}
+  .ln .hero .wrap,.ln .olga-sec .wrap,.ln .visit .wrap,.ln .gift .box{grid-template-columns:1fr}
+  .ln .hero-img{height:440px}
+  .ln .perks .wrap{grid-template-columns:repeat(2,1fr)}
+  .ln .grid-p{grid-template-columns:repeat(2,1fr)}
+  .ln .grid-c{grid-template-columns:repeat(2,1fr)}
+  .ln .grid-r{grid-template-columns:repeat(2,1fr)}
+  .ln .gift .box{padding:40px 28px}
+}
+@media (max-width:600px){
+  .ln .sec{padding:64px 0}
+  .ln .topbar .wrap{gap:6px 18px;font-size:.78rem}
+  .ln header .wrap{height:70px}
+  .ln header .logo img{height:46px}
+  .ln .h-actions .btn{display:none}
+  .ln .hero{padding:40px 0 60px}
+  .ln .hero-img{height:380px}
+  .ln .perks .wrap,.ln .grid-p,.ln .grid-r{grid-template-columns:1fr}
+  .ln .grid-c{grid-auto-rows:190px}
+  .ln .cat.big{grid-row:span 1}
+  .ln .wa-float span{display:none}
+  .ln .wa-float{padding:15px}
+}
+</style>
+</head>
+<body style="margin:0">
+<div class="ln">
+
+  <div class="proposal"><b>Propuesta de diseño</b> de la página de inicio para La Nube Redondela, preparada por El Garaje Estudio Creativo. No es la web oficial: para comprar, visita <a href="https://lanuberedondela.es/" style="text-decoration:underline">lanuberedondela.es</a>.</div>
+
+  <div class="topbar"><div class="wrap">
+    <span>Envío gratis en pedidos de más de 70 €</span>
+    <span>Asesoramiento personal por WhatsApp</span>
+    <span>Tienda en el centro de Redondela</span>
+  </div></div>
+
+  <header><div class="wrap">
+    <a class="logo" href="#"><img src="https://lanuberedondela.es/wp-content/uploads/2025/09/LOGO-LA-NUBE-REDONDELA.png" alt="La Nube Redondela"></a>
+    <nav>
+      <a href="#novedades">Novedades</a>
+      <a href="https://lanuberedondela.es/tienda/">Tienda</a>
+      <a href="#categorias">Categorías</a>
+      <a class="hot" href="https://lanuberedondela.es/categoria-producto/ultimas-tallas/">Últimas tallas</a>
+      <a href="#olga">Conócenos</a>
+    </nav>
+    <div class="h-actions">
+      <a href="https://lanuberedondela.es/tienda/" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+      <a href="https://lanuberedondela.es/carrito/" aria-label="Carrito"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg></a>
+      <a class="btn btn-navy" href="https://wa.me/34621376155">Escríbenos</a>
+    </div>
+  </div></header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <svg class="cloud" style="left:-80px;top:30px;width:340px" viewBox="0 0 200 110"><path fill="#EEEAF8" d="M50 100h110a35 35 0 000-70 45 45 0 00-85-5 35 35 0 00-25 75z"/></svg>
+    <svg class="cloud" style="right:42%;bottom:20px;width:160px" viewBox="0 0 200 110"><path fill="#F4E3DC" d="M50 100h110a35 35 0 000-70 45 45 0 00-85-5 35 35 0 00-25 75z"/></svg>
+    <div class="wrap">
+      <div class="reveal">
+        <span class="hand">Moda con estilo propio en Redondela</span>
+        <h1>La ropa que te queda bien, con alguien que <em>te aconseja de verdad</em></h1>
+        <p class="lead">En La Nube elegimos cada prenda pensando en ti y te ayudamos a combinarla. Ven a la tienda o escríbenos por WhatsApp: te decimos qué talla y qué look te favorecen.</p>
+        <div class="ctas">
+          <a class="btn btn-navy" href="#novedades">Ver novedades</a>
+          <a class="btn btn-wa" href="https://wa.me/34621376155?text=Hola%20Olga%2C%20me%20gustar%C3%ADa%20que%20me%20aconsejaras%20un%20look"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Pídenos consejo</a>
+        </div>
+        <div class="rating"><span class="stars">★★★★★</span><span><b>Excelente</b> · 45 reseñas en Google</span></div>
+      </div>
+      <div class="hero-img reveal">
+        <img class="main" src="https://lanuberedondela.es/wp-content/uploads/2025/09/vestido-minina_pic505347ni3t0.jpg" alt="Look de La Nube">
+        <div class="olga">
+          <span class="hand">Aquí va una foto de Olga</span>
+          <small>en la tienda, sonriendo o montando un look. Es lo que más vende.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENTAJAS -->
+  <div class="perks"><div class="wrap">
+    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></div><div><b>Envío gratis</b><span>en pedidos de más de 70 €</span></div></div>
+    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 01-11.8 7L4 20l1-4.8A8 8 0 1121 12z"/></svg></div><div><b>Te asesoramos</b><span>en tienda y por WhatsApp</span></div></div>
+    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg></div><div><b>Cheque regalo</b><span>el regalo que siempre acierta</span></div></div>
+    <div class="perk"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Tienda en Redondela</b><span>Rúa Xoán Manuel Pereira, 14</span></div></div>
+  </div></div>
+
+  <!-- NOVEDADES -->
+  <section class="sec" id="novedades">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="hand">Recién llegado</span>
+        <h2>Novedades de la semana</h2>
+        <p>Las prendas que acaban de entrar en La Nube. Hay pocas unidades de cada una, así que si te gusta algo, no lo dejes escapar.</p>
+      </div>
+      <div class="grid-p">
+        <a class="prod reveal" href="https://lanuberedondela.es/producto/vestido-ramen/"><div class="ph"><span class="tag">Nuevo</span><img src="https://lanuberedondela.es/wp-content/uploads/2026/12/1792058712_d276b0290b38bfedd31c2e3d22398e39.jpg" alt="Vestido Ramen" loading="lazy"></div><div class="info"><h3>Vestido Ramen</h3><span class="price">39,99 €</span></div><span class="ask">¿Dudas con la talla? Pregúntanos</span></a>
+        <a class="prod reveal" href="https://lanuberedondela.es/producto/jeans-zoe-2/"><div class="ph"><span class="tag">Nuevo</span><img src="https://lanuberedondela.es/wp-content/uploads/2026/12/1781169449_e362977f87c169ab236de0b24d333938.jpg" alt="Jeans Zoe" loading="lazy"></div><div class="info"><h3>Jeans Zoe</h3><span class="price">39,99 €</span></div><span class="ask">¿Dudas con la talla? Pregúntanos</span></a>
+        <a class="prod reveal" href="https://lanuberedondela.es/producto/vestido-pablo/"><div class="ph"><span class="tag">Nuevo</span><img src="https://lanuberedondela.es/wp-content/uploads/2026/12/1793469858_98a630c49c00e32373a9c50992a0fc2c.jpg" alt="Vestido Pablo" loading="lazy"></div><div class="info"><h3>Vestido Pablo</h3><span class="price">39,99 €</span></div><span class="ask">¿Dudas con la talla? Pregúntanos</span></a>
+        <a class="prod reveal" href="https://lanuberedondela.es/producto/vesido-risotto/"><div class="ph"><span class="tag">Nuevo</span><img src="https://lanuberedondela.es/wp-content/uploads/2026/12/1792059120_3353e8d36933097ac284683f54bb5639.jpg" alt="Vestido Risotto" loading="lazy"></div><div class="info"><h3>Vestido Risotto</h3><span class="price">35,99 €</span></div><span class="ask">¿Dudas con la talla? Pregúntanos</span></a>
+        <a class="prod reveal" href="https://lanuberedondela.es/producto/camista-reguengo/"><div class="ph"><span class="tag">Nuevo</span><img src="https://lanuberedondela.es/wp-content/uploads/2026/12/1785429862_7b221b4cf970488552cb392e88915a77.jpg" alt="Camisa Reguengo" loading="lazy"></div><div class="info"><h3>Camisa Reguengo</h3><span class="price">15,99 €</span></div><span class="ask">¿Dudas con la talla? Pregúntanos</span></a>
+        <a class="prod reveal" href="https://lanuberedondela.es/producto/camiseta-lunara/"><div class="ph"><span class="tag">Nuevo</span><img src="https://lanuberedondela.es/wp-content/uploads/2026/12/1774625716_46a703d1d95a4a817754caa1c4960d4b.jpg" alt="Camiseta Lunara" loading="lazy"></div><div class="info"><h3>Camiseta Lunara</h3><span class="price">12,99 €</span></div><span class="ask">¿Dudas con la talla? Pregúntanos</span></a>
+      </div>
+      <div class="center"><a class="btn btn-navy" href="https://lanuberedondela.es/tienda/">Ver toda la tienda</a></div>
+    </div>
+  </section>
+
+  <!-- OLGA / ASESORAMIENTO -->
+  <section class="sec olga-sec" id="olga">
+    <div class="wrap">
+      <div class="olga-photo reveal">
+        <span class="hand">Foto de Olga en La Nube</span>
+        <small>Retrato natural en la tienda, rodeada de prendas. Sustituye a este recuadro.</small>
+      </div>
+      <div class="reveal">
+        <span class="hand">Hola, soy Olga</span>
+        <h2>En La Nube no vienes a comprar ropa, vienes a salir guapa</h2>
+        <p>Conozco cada prenda que entra en la tienda y me encanta ayudarte a encontrar la que te queda bien, la que combina con lo que ya tienes y la que te hace sentir tú misma. Y si no puedes venir, te asesoro igual por WhatsApp.</p>
+        <div class="steps">
+          <div class="step"><i>1</i><div><b>Escríbeme por WhatsApp</b><br>Dime qué buscas: para diario, un evento, un regalo…</div></div>
+          <div class="step"><i>2</i><div><b>Te mando opciones</b><br>Con fotos, tallas y cómo combinarlas.</div></div>
+          <div class="step"><i>3</i><div><b>Te lo reservo o te lo envío</b><br>Lo recoges en la tienda o te llega a casa.</div></div>
+        </div>
+        <a class="btn btn-navy" href="https://wa.me/34621376155?text=Hola%20Olga%2C%20me%20gustar%C3%ADa%20que%20me%20aconsejaras">Habla con Olga por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS -->
+  <section class="sec" id="categorias">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="hand">Encuentra lo tuyo</span>
+        <h2>Compra por categoría</h2>
+      </div>
+      <div class="grid-c">
+        <a class="cat big reveal" href="https://lanuberedondela.es/categoria-producto/vestidos/"><img src="https://lanuberedondela.es/wp-content/uploads/2025/09/vestido-minina_pic505347ni3t0.jpg" alt="Vestidos" loading="lazy"><span>Vestidos<small>Para diario y para ocasiones</small></span></a>
+        <a class="cat reveal" href="https://lanuberedondela.es/categoria-producto/chaquetas/"><img src="https://lanuberedondela.es/wp-content/uploads/2025/09/chaleco-san-diego_pic488775ni4t0.jpg" alt="Chaquetas" loading="lazy"><span>Chaquetas</span></a>
+        <a class="cat reveal" href="https://lanuberedondela.es/categoria-producto/camisetas/"><img src="https://lanuberedondela.es/wp-content/uploads/2025/09/top-zinerva_pic505138ni0t0.jpg" alt="Camisetas y tops" loading="lazy"><span>Camisetas y tops</span></a>
+        <a class="cat big reveal" href="https://lanuberedondela.es/categoria-producto/pantalones/"><img src="https://lanuberedondela.es/wp-content/uploads/2025/09/pantalon-objseni_pic473139ni2t0.jpg" alt="Pantalones" loading="lazy"><span>Pantalones<small>Vaqueros, de vestir y cómodos</small></span></a>
+        <a class="cat reveal" href="https://lanuberedondela.es/categoria-producto/bolsos-y-mochilas/"><img src="https://lanuberedondela.es/wp-content/uploads/2025/09/bolso-rosalie_pic468248ni2t0.jpg" alt="Bolsos" loading="lazy"><span>Bolsos y mochilas</span></a>
+        <a class="cat reveal" href="https://lanuberedondela.es/categoria-producto/complementos/"><img src="https://lanuberedondela.es/wp-content/uploads/2025/09/bufanda-videbree_pic470366ni1t0.jpg" alt="Complementos" loading="lazy"><span>Complementos</span></a>
+      </div>
+      <div class="center"><a class="btn btn-wa" href="https://lanuberedondela.es/categoria-producto/ultimas-tallas/" style="border-color:#B4472F;color:#B4472F">Ver últimas tallas a precio especial</a></div>
+    </div>
+  </section>
+
+  <!-- RESEÑAS (reseñas reales de Google que ya muestra la web actual) -->
+  <section class="sec reviews">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="hand">Lo que dicen de nosotras</span>
+        <h2>Nuestras clientas vuelven por algo</h2>
+        <div class="g-badge"><span class="stars">★★★★★</span><b style="color:#121C4D">Excelente</b><span style="color:#6B6F82">45 reseñas en Google</span></div>
+      </div>
+      <div class="grid-r">
+        <div class="rev reveal"><span class="stars">★★★★★</span><p>“Me encanta la ropa que tienen, siempre encuentras lo que buscas, tiene mucha variedad de estilos y tallas. Olga es fantástica y siempre te asesora super bien. Muy recomendable!”</p><div class="who"><b>Lidia Fernandez</b>Reseña de Google</div></div>
+        <div class="rev reveal"><span class="stars">★★★★★</span><p>“Que decir de Olga, super divertida, así de bien lo hace y de bien te aconseja en cada pieza de ropa que escojas en su tienda”</p><div class="who"><b>Merchi Alonso Vazquez</b>Reseña de Google</div></div>
+        <div class="rev reveal"><span class="stars">★★★★★</span><p>“Ropa de buena calidad, bonita y original! María siempre está dispuesta a ayudar con cualquier cosa 💖 Gracias”</p><div class="who"><b>Sara SV</b>Reseña de Google</div></div>
+        <div class="rev reveal"><span class="stars">★★★★★</span><p>“La dueña es muy agradable y la ropa es de buena calidad”</p><div class="who"><b>Ana Gonzalez</b>Reseña de Google</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARCAS -->
+  <div class="brands"><div class="wrap">
+    <p>Marcas que encontrarás en La Nube</p>
+    <span>Vila</span><span>Object</span><span>Only &amp; Sons</span><span>Tiffosi</span><span>Anabel Lee</span><span>Pepaloves</span><span>El Sueño de Lola</span><span>Minueto</span><span>El Bosque de Alicia Clay</span>
+  </div></div>
+
+  <!-- CHEQUE REGALO -->
+  <section class="sec gift">
+    <div class="wrap">
+      <div class="box reveal">
+        <div>
+          <span class="hand">¿No sabes qué regalar?</span>
+          <h2>Regala un cheque de La Nube y acierta seguro</h2>
+          <p style="margin-bottom:26px">Ella elige lo que más le gusta y nosotras la asesoramos. Perfecto para Navidad, cumpleaños y Reyes.</p>
+          <a class="btn btn-navy" href="https://lanuberedondela.es/categoria-producto/cheque-regalo/">Comprar cheque regalo</a>
+        </div>
+        <div class="card"><span class="hand">Cheque regalo</span><b>La Nube</b><p style="opacity:.75;margin-top:6px">Moda y complementos · Redondela</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISÍTANOS -->
+  <section class="sec visit" style="padding-top:0">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="hand">Te esperamos</span>
+        <h2>Ven a vernos al centro de Redondela</h2>
+        <p style="margin-bottom:26px">Rúa Xoán Manuel Pereira, 14 · 36800 Redondela (Pontevedra)<br>Teléfono y WhatsApp: <a href="tel:621376155" style="font-weight:600;color:#121C4D">621 376 155</a></p>
+        <div class="ctas" style="display:flex;gap:14px;flex-wrap:wrap">
+          <a class="btn btn-navy" href="https://www.google.com/maps/search/?api=1&query=La+Nube+Redondela">Cómo llegar</a>
+          <a class="btn btn-wa" href="tel:621376155">Llamar</a>
+        </div>
+      </div>
+      <div class="hours reveal">
+        <div><b>Lunes</b><span>10:30–13:30 · 17:00–20:00</span></div>
+        <div><b>Martes</b><span>10:30–13:30</span></div>
+        <div><b>Miércoles a viernes</b><span>10:30–13:30 · 17:00–20:00</span></div>
+        <div><b>Sábado</b><span>10:30–13:30</span></div>
+        <div><b>Domingo</b><span>Cerrado</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="wrap">
+    <span>© 2026 La Nube Redondela · Moda y complementos</span>
+    <span>Propuesta de diseño: <a href="https://elgarajeestudiocreativo.github.io/">El Garaje Estudio Creativo</a></span>
+  </div></footer>
+
+  <a class="wa-float" href="https://wa.me/34621376155?text=Hola%20Olga%2C%20tengo%20una%20consulta"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>¿Te asesoro?</span></a>
+
+</div>
+<script>
+(function(){var els=document.querySelectorAll('.ln .reveal');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});})();
+</script>
+</body>
+</html>
