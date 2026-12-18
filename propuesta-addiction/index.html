@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta · Addiction · Moda en O Porriño y Redondela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Todo dentro de .ad para poder pasarlo a un widget HTML de Elementor */
+.ad{--ink:#111;--paper:#F3F0EA;--red:#E2312B;--grey:#77736C;--line:rgba(17,17,17,.14);
+  font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.ad *{box-sizing:border-box;margin:0;padding:0}
+.ad a{color:inherit;text-decoration:none}
+.ad img{display:block;max-width:100%}
+.ad .wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+.ad .disp{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:-.03em;line-height:.9;text-transform:uppercase}
+.ad h2{font-family:'Syne',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.92;font-size:clamp(2.6rem,6.5vw,6rem)}
+.ad h2 .r{color:var(--red)}
+.ad .tag{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.ad .btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border-radius:999px;font-weight:600;font-size:.9rem;border:2px solid var(--ink);transition:background .25s,color .25s,transform .25s}
+.ad .btn:hover{transform:translateY(-2px)}
+.ad .btn-ink{background:var(--ink);color:var(--paper)}
+.ad .btn-ink:hover{background:var(--red);border-color:var(--red)}
+.ad .btn-line:hover{background:var(--ink);color:var(--paper)}
+.ad .sec{padding:130px 0}
+
+.ad .proposal{background:#FFF4C9;color:#5A4A00;font-size:.78rem;text-align:center;padding:7px 14px;position:relative;z-index:60}
+
+/* cabecera */
+.ad header{position:sticky;top:0;z-index:50;background:rgba(243,240,234,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.ad header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.ad .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.45rem;letter-spacing:-.02em}
+.ad .logo span{color:var(--red)}
+.ad nav{display:flex;gap:30px;font-size:.86rem;font-weight:500}
+.ad nav a{position:relative}
+.ad nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .3s}
+.ad nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.ad header .btn{padding:10px 20px;font-size:.82rem}
+
+/* ===== DIFERENCIADOR 1: rastro de fotos que sigue al cursor ===== */
+.ad .hero{position:relative;height:calc(100vh - 100px);min-height:560px;overflow:hidden;cursor:crosshair;border-bottom:1px solid var(--line)}
+.ad .trail{position:absolute;inset:0;pointer-events:none;z-index:1}
+.ad .trail img{position:absolute;width:210px;height:270px;object-fit:cover;border-radius:6px;box-shadow:0 18px 40px -12px rgba(0,0,0,.35);
+  transform:translate(-50%,-50%) scale(.6) rotate(var(--rot));opacity:0;will-change:transform,opacity;background:#d9d4cb}
+.ad .trail img.show{animation:pop 1.6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(var(--rot))}
+  12%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--rot))}
+  70%{opacity:1;transform:translate(-50%,calc(-50% + 10px)) scale(.97) rotate(var(--rot))}
+  100%{opacity:0;transform:translate(-50%,calc(-50% + 40px)) scale(.85) rotate(var(--rot))}}
+.ad .hero-txt{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;pointer-events:none;padding:0 20px}
+.ad .hero-txt .big{font-size:clamp(4rem,15.5vw,17rem);mix-blend-mode:difference;color:#F3F0EA}
+.ad .hero-txt .sub{margin-top:24px;font-size:clamp(1rem,1.6vw,1.25rem);max-width:540px;mix-blend-mode:difference;color:#F3F0EA}
+.ad .hero-hint{position:absolute;left:28px;bottom:26px;z-index:3;display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+.ad .hero-hint i{width:10px;height:10px;border-radius:50%;background:var(--red);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+.ad .hero-cta{position:absolute;right:28px;bottom:22px;z-index:3;display:flex;gap:10px;pointer-events:auto}
+
+/* cinta */
+.ad .marquee{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:20px 0}
+.ad .marquee div{display:inline-block;animation:mq 28s linear infinite;font-family:'Syne',sans-serif;font-weight:700;font-size:1.5rem;text-transform:uppercase;letter-spacing:.02em}
+.ad .marquee span{margin:0 26px}
+.ad .marquee b{color:var(--red);margin:0 26px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* intro */
+.ad .intro .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:70px;align-items:end}
+.ad .intro p.lead{font-size:1.25rem;line-height:1.5;margin-bottom:26px}
+.ad .intro .stats{display:flex;gap:44px;margin-top:40px;padding-top:30px;border-top:1px solid var(--line)}
+.ad .intro .stats b{display:block;font-family:'Syne',sans-serif;font-size:2.6rem;line-height:1}
+.ad .intro .stats span{font-size:.8rem;color:var(--grey)}
+
+/* ===== DIFERENCIADOR 2: baraja de looks para deslizar ===== */
+.ad .swipe{background:#E9E4DA}
+.ad .swipe .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.ad .swipe p.lead{font-size:1.1rem;margin:24px 0 30px;max-width:460px}
+.ad .deck{position:relative;width:min(360px,82vw);aspect-ratio:3/4.2;margin:0 auto;user-select:none;touch-action:pan-y}
+.ad .card{position:absolute;inset:0;border-radius:22px;background:#d9d4cb center/cover;box-shadow:0 30px 60px -25px rgba(0,0,0,.45);cursor:grab;transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.ad .card:active{cursor:grabbing}
+.ad .card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65),rgba(0,0,0,0) 50%)}
+.ad .card .info{position:absolute;left:22px;right:22px;bottom:20px;color:#fff;z-index:2}
+.ad .card .info b{display:block;font-family:'Syne',sans-serif;font-size:1.6rem;text-transform:uppercase;line-height:1}
+.ad .card .info small{opacity:.85}
+.ad .card .stamp{position:absolute;top:24px;z-index:3;padding:6px 14px;border:3px solid;border-radius:8px;font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;text-transform:uppercase;opacity:0}
+.ad .card .yes{left:20px;color:#1DB954;transform:rotate(-12deg)}
+.ad .card .no{right:20px;color:var(--red);transform:rotate(12deg)}
+.ad .deck-btns{display:flex;justify-content:center;gap:18px;margin-top:26px}
+.ad .deck-btns button{width:62px;height:62px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);font-size:1.5rem;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.ad .deck-btns button:hover{transform:scale(1.08)}
+.ad .deck-btns .b-yes:hover{background:#1DB954;border-color:#1DB954;color:#fff}
+.ad .deck-btns .b-no:hover{background:var(--red);border-color:var(--red);color:#fff}
+.ad .list{margin-top:6px;min-height:46px;display:flex;flex-wrap:wrap;gap:8px}
+.ad .list span{background:var(--ink);color:var(--paper);border-radius:999px;padding:7px 14px;font-size:.82rem;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.ad .deck-end{position:absolute;inset:0;border-radius:22px;border:2px dashed var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;gap:16px}
+.ad .deck-end b{font-family:'Syne',sans-serif;font-size:1.6rem;text-transform:uppercase;line-height:1}
+
+/* ella / él */
+.ad .split{display:grid;grid-template-columns:1fr 1fr;height:88vh;min-height:520px}
+.ad .half{position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:44px;color:#fff}
+.ad .half .bg{position:absolute;inset:0;background:#cfc9bf center/cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s;filter:grayscale(.35)}
+.ad .half::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,0) 55%)}
+.ad .half:hover .bg{transform:scale(1.06);filter:grayscale(0)}
+.ad .half div.t{position:relative;z-index:2}
+.ad .half h3{font-family:'Syne',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(3rem,7vw,6.5rem);line-height:.85;letter-spacing:-.03em}
+.ad .half p{margin-top:12px;max-width:340px;opacity:.9}
+
+/* por qué */
+.ad .why{display:grid;grid-template-columns:repeat(3,1fr);margin-top:60px;border-top:2px solid var(--ink)}
+.ad .why div{padding:34px 30px 10px 0}
+.ad .why div+div{padding-left:30px;border-left:1px solid var(--line)}
+.ad .why b{display:block;font-family:'Syne',sans-serif;font-size:1.5rem;text-transform:uppercase;margin:10px 0 10px;line-height:1}
+.ad .why .n{color:var(--red);font-weight:600;font-size:.85rem}
+.ad .why p{color:var(--grey)}
+.ad .google{display:inline-flex;align-items:center;gap:12px;margin-top:50px;border:1px solid var(--line);border-radius:999px;padding:12px 22px}
+.ad .google .st{color:#F2A900;letter-spacing:2px}
+
+/* tiendas */
+.ad .stores{background:var(--ink);color:var(--paper)}
+.ad .stores h2 .r{color:var(--red)}
+.ad .st-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:60px}
+.ad .store{border:1px solid rgba(243,240,234,.18);border-radius:22px;padding:40px;transition:border-color .3s,background .3s}
+.ad .store:hover{border-color:var(--red);background:rgba(226,49,43,.06)}
+.ad .store h3{font-family:'Syne',sans-serif;font-size:2.4rem;text-transform:uppercase;line-height:1;margin:10px 0 20px}
+.ad .store p{color:rgba(243,240,234,.72);margin-bottom:6px}
+.ad .store .hrs{margin:22px 0 28px;padding-top:20px;border-top:1px solid rgba(243,240,234,.14);font-size:.92rem}
+.ad .store .btn{border-color:var(--paper);color:var(--paper);margin-right:8px;margin-top:6px}
+.ad .store .btn:hover{background:var(--paper);color:var(--ink)}
+.ad .store .btn-red{background:var(--red);border-color:var(--red)}
+
+.ad footer{background:var(--ink);color:rgba(243,240,234,.5);border-top:1px solid rgba(243,240,234,.12);padding:34px 0;font-size:.8rem}
+.ad footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.ad footer a{color:var(--paper)}
+
+.ad .rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.ad .rv.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .ad nav{display:none}
+  .ad .intro .wrap,.ad .swipe .wrap{grid-template-columns:1fr;gap:50px}
+  .ad .split{grid-template-columns:1fr;height:auto}
+  .ad .half{height:60vh}
+  .ad .why,.ad .st-grid{grid-template-columns:1fr}
+  .ad .why div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .ad .sec{padding:90px 0}
+  .ad .trail img{width:150px;height:195px}
+}
+@media (max-width:600px){
+  .ad header .btn{display:none}
+  .ad .hero-cta{left:20px;right:20px;bottom:60px;justify-content:center}
+  .ad .hero-hint{left:20px;bottom:24px}
+  .ad .store{padding:28px}
+}
+</style>
+</head>
+<body style="margin:0">
+<div class="ad">
+
+  <div class="proposal"><b>Propuesta de diseño</b> de página de inicio para Addiction, preparada por El Garaje Estudio Creativo. Las fotos son de muestra y se sustituyen por las de la tienda.</div>
+
+  <header><div class="wrap">
+    <a class="logo" href="#">ADDICTION<span>.</span></a>
+    <nav>
+      <a href="#looks">Looks</a>
+      <a href="#ella-el">Ella &amp; Él</a>
+      <a href="#por-que">Por qué engancha</a>
+      <a href="#tiendas">Tiendas</a>
+    </nav>
+    <a class="btn btn-ink" href="tel:+34986115360">Llámanos</a>
+  </div></header>
+
+  <!-- 1. Portada con rastro de fotos -->
+  <section class="hero" id="hero">
+    <div class="trail" id="trail"></div>
+    <div class="hero-txt">
+      <div class="disp big">Addiction</div>
+      <p class="sub">Moda para ella y para él en O Porriño y Redondela. Cuidado: engancha.</p>
+    </div>
+    <div class="hero-hint"><i></i><span id="hintTxt">Mueve el ratón por aquí</span></div>
+    <div class="hero-cta"><a class="btn btn-ink" href="#looks">Ver looks</a><a class="btn btn-line" href="#tiendas" style="background:var(--paper)">Visítanos</a></div>
+  </section>
+
+  <div class="marquee"><div>
+    <span>Moda para ella</span><b>✱</b><span>Moda para él</span><b>✱</b><span>La Sal</span><b>✱</b><span>Pieces</span><b>✱</b><span>O Porriño</span><b>✱</b><span>Redondela</span><b>✱</b>
+    <span>Moda para ella</span><b>✱</b><span>Moda para él</span><b>✱</b><span>La Sal</span><b>✱</b><span>Pieces</span><b>✱</b><span>O Porriño</span><b>✱</b><span>Redondela</span><b>✱</b>
+  </div></div>
+
+  <!-- intro -->
+  <section class="sec intro">
+    <div class="wrap">
+      <div class="rv">
+        <span class="tag">Tienda multimarca</span>
+        <h2 style="margin-top:18px">Ropa que <span class="r">engancha</span>,<br>trato que fideliza</h2>
+      </div>
+      <div class="rv">
+        <p class="lead">Pantalones, vestidos, camisas, jerséis, cazadoras y complementos de marcas como La Sal o Pieces. Ropa cómoda y de calidad para el día a día o para una ocasión especial.</p>
+        <p style="color:var(--grey)">Y lo más importante: te asesoramos para que salgas con un look que te encante.</p>
+        <div class="stats">
+          <div><b>2</b><span>tiendas</span></div>
+          <div><b>4,8★</b><span>en Google</span></div>
+          <div><b>♀ ♂</b><span>chica y chico</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Baraja de looks -->
+  <section class="sec swipe" id="looks">
+    <div class="wrap">
+      <div class="rv">
+        <span class="tag">Engánchate a un look</span>
+        <h2 style="margin-top:18px">Desliza.<br><span class="r">Elige.</span><br>Pruébatelo.</h2>
+        <p class="lead">Arrastra cada look a la derecha si te lo llevarías y a la izquierda si no. Cuando termines, pásate por la tienda y pregunta por tus favoritos: te los tenemos preparados.</p>
+        <span class="tag" style="color:var(--grey)">Tu lista</span>
+        <div class="list" id="list"></div>
+      </div>
+      <div class="rv">
+        <div class="deck" id="deck"></div>
+        <div class="deck-btns"><button class="b-no" id="bNo" aria-label="No me lo llevo">✕</button><button class="b-yes" id="bYes" aria-label="Me lo llevo">♥</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ella / él -->
+  <section class="split" id="ella-el">
+    <a class="half" href="#tiendas"><div class="bg" style="background-image:url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80')"></div><div class="t"><span class="tag">Colección</span><h3>Para<br>ella</h3><p>Vestidos, faldas, blusas y complementos para todas tus ocasiones.</p></div></a>
+    <a class="half" href="#tiendas"><div class="bg" style="background-image:url('https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=1200&q=80')"></div><div class="t"><span class="tag">Colección</span><h3>Para<br>él</h3><p>Pantalones, camisas, jerséis y cazadoras con estilo y calidad.</p></div></a>
+  </section>
+
+  <!-- por qué -->
+  <section class="sec" id="por-que">
+    <div class="wrap">
+      <div class="rv"><span class="tag">Por qué engancha</span><h2 style="margin-top:18px">Nuestras clientas<br><span class="r">repiten</span></h2></div>
+      <div class="why">
+        <div class="rv"><span class="n">01</span><b>Te asesoramos</b><p>Te ayudamos a encontrar lo que te queda bien y a combinarlo. Es lo que más valoran nuestras clientas.</p></div>
+        <div class="rv"><span class="n">02</span><b>Calidad que se nota</b><p>Ropa cómoda y bien hecha, para el día a día y para las ocasiones especiales.</p></div>
+        <div class="rv"><span class="n">03</span><b>Siempre hay algo nuevo</b><p>Marcas como La Sal y Pieces, con novedades cada temporada en las dos tiendas.</p></div>
+      </div>
+      <div class="google rv"><span class="st">★★★★★</span><b>4,8</b><span style="color:var(--grey)">en Google · O Porriño</span></div>
+    </div>
+  </section>
+
+  <!-- tiendas -->
+  <section class="sec stores" id="tiendas">
+    <div class="wrap">
+      <div class="rv"><span class="tag" style="color:var(--red)">Dos tiendas</span><h2 style="margin-top:18px">Ven a<br><span class="r">engancharte</span></h2></div>
+      <div class="st-grid">
+        <div class="store rv">
+          <span class="tag">Tienda 01</span>
+          <h3>O Porriño</h3>
+          <p>Rúa Ramón González, 21 · 36400 O Porriño</p>
+          <p>Teléfono: 986 11 53 60</p>
+          <div class="hrs">Lunes a sábado · 10:00–13:30 y 17:00–20:30<br>Domingo cerrado</div>
+          <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&query=Addiction+O+Porri%C3%B1o+R%C3%BAa+Ram%C3%B3n+Gonz%C3%A1lez+21">Cómo llegar</a>
+          <a class="btn" href="tel:+34986115360">Llamar</a>
+        </div>
+        <div class="store rv">
+          <span class="tag">Tienda 02</span>
+          <h3>Redondela</h3>
+          <p>Rúa José Regojo, 15 · 36800 Redondela</p>
+          <p>Teléfono: 886 12 93 83</p>
+          <div class="hrs">Consulta el horario llamando a la tienda</div>
+          <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&query=Addiction+Redondela+R%C3%BAa+Jos%C3%A9+Regojo+15">Cómo llegar</a>
+          <a class="btn" href="tel:+34886129383">Llamar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="wrap">
+    <span>© 2026 Addiction · Moda y complementos para chica y chico</span>
+    <span>Propuesta de diseño: <a href="https://elgarajeestudiocreativo.github.io/">El Garaje Estudio Creativo</a></span>
+  </div></footer>
+</div>
+
+<script>
+(function(){
+  var U='https://images.unsplash.com/photo-', Q='?auto=format&fit=crop&w=500&q=75';
+  var photos=['1490481651871-ab68de25d43d','1515886657613-9f3515b0c78f','1483985988355-763728e1935b','1469334031218-e382a71b716b',
+    '1496747611176-843222e1e57c','1445205170230-053b83016050','1434389677669-e08b4cac3105','1487222477894-8943e31ef7b2','1441986300917-64674bd600d8']
+    .map(function(id){return U+id+Q;});
+  photos.forEach(function(s){var i=new Image();i.src=s;});
+
+  /* ---------- 1. Rastro de fotos ---------- */
+  var hero=document.getElementById('hero'), trail=document.getElementById('trail'), idx=0, lx=-999, ly=-999, z=1;
+  function drop(x,y){
+    var im=document.createElement('img'); im.src=photos[idx++%photos.length]; im.alt='';
+    im.style.left=x+'px'; im.style.top=y+'px'; im.style.zIndex=z++;
+    im.style.setProperty('--rot',(Math.random()*16-8).toFixed(1)+'deg');
+    trail.appendChild(im); requestAnimationFrame(function(){im.classList.add('show');});
+    setTimeout(function(){im.remove();},1700);
+  }
+  function move(x,y){ var r=hero.getBoundingClientRect(); x-=r.left; y-=r.top;
+    if(Math.hypot(x-lx,y-ly)>110){ drop(x,y); lx=x; ly=y; stopAuto(); } }
+  hero.addEventListener('mousemove',function(e){move(e.clientX,e.clientY);});
+  hero.addEventListener('touchmove',function(e){var t=e.touches[0];move(t.clientX,t.clientY);},{passive:true});
+  // demostración automática hasta que el usuario mueva el ratón (y siempre en móvil)
+  var auto=null, t0=0;
+  function startAuto(){ if(auto)return; auto=setInterval(function(){ var r=hero.getBoundingClientRect(); t0+=.55;
+      var x=r.width/2+Math.cos(t0)*r.width*.32, y=r.height/2+Math.sin(t0*1.6)*r.height*.22; drop(x,y); },420); }
+  function stopAuto(){ if(auto){clearInterval(auto);auto=null;} clearTimeout(stopAuto.t); stopAuto.t=setTimeout(startAuto,4000); }
+  startAuto();
+  if(!matchMedia('(pointer:fine)').matches) document.getElementById('hintTxt').textContent='Desliza el dedo por aquí';
+
+  /* ---------- 2. Baraja de looks ---------- */
+  var looks=[['Look casual','Para el día a día',1],['Look de fiesta','Para brillar el finde',4],['Look oficina','Cómodo y elegante',6],
+             ['Look urbano','Para él',7],['Look entretiempo','Capas y textura',5],['Look de cita','Que deje huella',3]];
+  var deck=document.getElementById('deck'), list=document.getElementById('list'), cards=[];
+  function build(){
+    deck.innerHTML='<div class="deck-end"><b>¡Ya tienes<br>tu lista!</b><span>Pásate por la tienda y pregunta por tus favoritos.</span><a class="btn btn-ink" href="#tiendas">Ver tiendas</a></div>';
+    cards=looks.map(function(l,i){
+      var c=document.createElement('div'); c.className='card';
+      c.style.backgroundImage='url('+U+['1490481651871-ab68de25d43d','1515886657613-9f3515b0c78f','1483985988355-763728e1935b','1469334031218-e382a71b716b','1496747611176-843222e1e57c','1445205170230-053b83016050','1434389677669-e08b4cac3105','1487222477894-8943e31ef7b2'][l[2]]+'?auto=format&fit=crop&w=700&q=80)';
+      c.innerHTML='<span class="stamp yes">Me lo llevo</span><span class="stamp no">Paso</span><div class="info"><b>'+l[0]+'</b><small>'+l[1]+'</small></div>';
+      c.dataset.name=l[0]; deck.appendChild(c); return c; }).reverse();
+    layout();
+  }
+  function layout(){ cards.forEach(function(c,i){ c.style.zIndex=100-i; c.style.transform='translateY('+(i*10)+'px) scale('+(1-i*.04)+') rotate('+(i%2?1.5:-1.5)*Math.min(i,2)+'deg)'; c.style.opacity=i>3?0:1; });
+    if(cards[0]) drag(cards[0]); }
+  function fling(dir){
+    var c=cards.shift(); if(!c)return;
+    c.style.transition='transform .5s cubic-bezier(.3,.7,.2,1),opacity .5s';
+    c.style.transform='translate('+(dir*140)+'%,-10%) rotate('+(dir*28)+'deg)'; c.style.opacity=0;
+    if(dir>0){ var s=document.createElement('span'); s.textContent='♥ '+c.dataset.name; list.appendChild(s); }
+    setTimeout(function(){c.remove();},500); layout();
+  }
+  function drag(c){
+    var sx=0,dx=0,on=false, yes=c.querySelector('.yes'), no=c.querySelector('.no');
+    c.onpointerdown=function(e){on=true;sx=e.clientX;c.style.transition='none';c.setPointerCapture(e.pointerId);};
+    c.onpointermove=function(e){ if(!on)return; dx=e.clientX-sx; c.style.transform='translateX('+dx+'px) rotate('+(dx/14)+'deg)';
+      yes.style.opacity=Math.max(0,dx/120); no.style.opacity=Math.max(0,-dx/120); };
+    c.onpointerup=c.onpointercancel=function(){ if(!on)return; on=false;
+      if(Math.abs(dx)>110) fling(dx>0?1:-1); else { c.style.transition='transform .45s cubic-bezier(.2,.8,.2,1)'; c.style.transform='none'; yes.style.opacity=0; no.style.opacity=0; }
+      dx=0; };
+  }
+  document.getElementById('bYes').onclick=function(){fling(1);};
+  document.getElementById('bNo').onclick=function(){fling(-1);};
+  build();
+
+  /* ---------- apariciones ---------- */
+  var rv=document.querySelectorAll('.ad .rv');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.12});rv.forEach(function(e){io.observe(e)});}
+  else rv.forEach(function(e){e.classList.add('in')});
+})();
+</script>
+</body>
+</html>
