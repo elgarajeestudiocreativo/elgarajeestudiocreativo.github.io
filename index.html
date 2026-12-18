@@ -172,6 +172,15 @@ nav a:hover::after{right:0}
 @keyframes mq{to{transform:translateX(-50%)}}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:34px;color:rgba(239,237,232,.5)}
 
+
+/* toques marrones al pasar el ratón */
+.srow h3,.sec-head h2,.stop b,.wk .cap b,.cat h2,.works .wtitle h2{transition:color .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.srow:hover h3,.srow:hover .arr,.sec-head h2:hover,.stop:hover b,.wk:hover .cap b,.cat h2:hover,.works .wtitle h2:hover{color:var(--brown)}
+.about h2 em{transition:-webkit-text-stroke-color .4s}
+.about h2:hover em{-webkit-text-stroke-color:#a7826a}
+.btn:hover,.filters button:hover,.filters button.on{background:var(--brown)!important;border-color:var(--brown)!important;color:var(--paper)!important}
+.claim .go:hover{color:var(--brown)}
+
 /* visor */
 .lb{position:fixed;inset:0;z-index:95;background:rgba(10,10,10,.96);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#eee}
 .lb.on{display:flex}
